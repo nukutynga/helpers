@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "DDD",
+  "AKA",
+  " R "
+ ],
+ "key": {
+  "D": "minecraft:diamond",
+  "A": "minecraft:amethyst_shard",
+  "K": "orescanner:gold_scanner",
+  "R": "minecraft:redstone_block"
+ },
+ "result": {
+  "id": "orescanner:diamond_scanner",
+  "count": 1
+ }
+}

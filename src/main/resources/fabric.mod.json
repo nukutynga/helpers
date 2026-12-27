@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "helpers",
+  "version": "1.0.0",
+  "name": "Helpers",
+  "description": "Chest finder, sorting, quick move, multi mining, ore scanner and light overlay in one mod.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.multimine.MultiMine", "com.example.orescanner.OreScanner"],
+    "client": [
+      "com.example.helpers.client.HelpersClient",
+      "com.example.chestfinder.ChestFinder",
+      "com.example.invsorter.InvSorter",
+      "com.example.quickmove.QuickMove",
+      "com.example.multimine.client.MultiMineClient",
+      "com.example.orescanner.client.OreScannerClient",
+      "com.example.lightview.LightView"
+    ]
+  },
+  "mixins": ["helpers.mixins.json"],
+  "breaks": { "chestfinder": "*", "invsorter": "*", "quickmove": "*", "multimine": "*", "orescanner": "*", "lightview": "*" },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" }
+}
