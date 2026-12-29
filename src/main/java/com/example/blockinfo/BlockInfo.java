@@ -1,5 +1,7 @@
 package com.example.blockinfo;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
@@ -36,7 +38,14 @@ public class BlockInfo implements ClientModInitializer {
         List<String> lines = new ArrayList<>();
         ItemStack icon = ItemStack.EMPTY;
         Identifier id;
-        if (client.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
+        ItemEntity dropped = Settings.INFO_ITEMS.on() ? droppedItem(client) : null;
+        if (dropped != null) {
+            ItemStack stack = dropped.getItem();
+            id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+            icon = stack;
+            lines.add(stack.getHoverName().getString());
+            lines.add("Количество: " + stack.getCount());
+        } else if (client.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
             BlockState state = client.level.getBlockState(hit.getBlockPos());
             id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
             icon = new ItemStack(state.getBlock().asItem());
@@ -62,14 +71,44 @@ public class BlockInfo implements ClientModInitializer {
         for (String line : lines) text = Math.max(text, client.font.width(line));
         boolean showIcon = Settings.INFO_ICON.on() && !icon.isEmpty();
         int left = showIcon ? 22 : 0;
-        int x = (g.guiWidth() - text - left) / 2;
-        g.fill(x - 4, 2, x + left + text + 4, Math.max(6 + lines.size() * 10, showIcon ? 24 : 0), 0x90000000);
-        if (showIcon) g.item(icon, x, 5);
+        float size = new float[]{1.0f, 0.75f, 0.55f}[Settings.INFO_SIZE.index()];
+        int x = -(text + left) / 2;
+        // drawn around the top middle of the screen and scaled from there
+        g.pose().pushMatrix();
+        g.pose().translate(g.guiWidth() / 2f, 2f);
+        g.pose().scale(size, size);
+        g.fill(x - 4, 0, x + left + text + 4, Math.max(4 + lines.size() * 10, showIcon ? 22 : 0), 0x90000000);
+        if (showIcon) g.item(icon, x, 3);
         for (int i = 0; i < lines.size(); i++) {
             boolean mod = Settings.INFO_MOD.on() && i == lines.size() - 1;
             int color = i == 0 ? 0xFFFFFFFF : mod ? 0xFF6C8CFF : 0xFFCCCCCC;
-            g.text(client.font, lines.get(i), x + left, 5 + i * 10, color);
+            g.text(client.font, lines.get(i), x + left, 3 + i * 10, color);
         }
+        g.pose().popMatrix();
+    }
+
+    /** The dropped item under the crosshair, no farther than the fourth block counting the player's own. */
+    private static ItemEntity droppedItem(Minecraft client) {
+        float pt = client.getDeltaTracker().getGameTimeDeltaPartialTick(true);
+        Vec3 eye = client.player.getEyePosition(pt);
+        Vec3 end = eye.add(client.player.getViewVector(pt).scale(6));
+        // a block or mob in front of the item hides it
+        double best = client.hitResult != null && client.hitResult.getType() != HitResult.Type.MISS
+                ? client.hitResult.getLocation().distanceTo(eye) + 0.2 : 6;
+        BlockPos own = client.player.blockPosition();
+        ItemEntity result = null;
+        for (ItemEntity item : client.level.getEntitiesOfClass(ItemEntity.class,
+                client.player.getBoundingBox().inflate(5))) {
+            BlockPos pos = item.blockPosition();
+            if (Math.abs(pos.getX() - own.getX()) > 3 || Math.abs(pos.getZ() - own.getZ()) > 3) continue;
+            // the box is small, so it is widened a little to make aiming easier
+            var point = item.getBoundingBox().inflate(0.15).clip(eye, end);
+            if (point.isPresent() && point.get().distanceTo(eye) < best) {
+                best = point.get().distanceTo(eye);
+                result = item;
+            }
+        }
+        return result;
     }
 
     private static String modName(String namespace) {
@@ -95,8 +134,10 @@ public class BlockInfo implements ClientModInitializer {
         if (state.requiresCorrectToolForDrops()) {
             lines.add(client.player.hasCorrectToolForDrops(state) ? "Дроп будет" : "Без нужного инструмента дропа нет");
         }
-        if (Settings.INFO_DETAILS.on()) {
+        if (Settings.INFO_HARDNESS.on()) {
             lines.add("Прочность: " + (hardness < 0 ? "неразрушим" : "" + hardness));
+        }
+        if (Settings.INFO_BLAST.on()) {
             lines.add("Защита от взрыва: " + state.getBlock().getExplosionResistance());
         }
     }
