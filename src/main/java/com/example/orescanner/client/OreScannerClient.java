@@ -91,7 +91,7 @@ public class OreScannerClient implements ClientModInitializer {
         double yaw = Math.toRadians(player.getViewYRot(pt));
         Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
         Vec3 up = right.cross(forward);
-        double scale = g.guiHeight() / 2.0 / Math.tan(Math.toRadians(client.options.fov().get()) / 2.0);
+        double scale = g.guiHeight() / 2.0 / Math.tan(Math.toRadians(com.example.zoom.Zoom.fov()) / 2.0);
 
         for (Edge edge : edges) {
             Vec3 da = edge.a.subtract(eye), db = edge.b.subtract(eye);

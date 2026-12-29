@@ -144,7 +144,7 @@ public class LightView implements ClientModInitializer {
         double yaw = Math.toRadians(player.getViewYRot(pt));
         Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
         Vec3 up = right.cross(forward);
-        double scale = g.guiHeight() / 2.0 / Math.tan(Math.toRadians(client.options.fov().get()) / 2.0);
+        double scale = g.guiHeight() / 2.0 / Math.tan(Math.toRadians(com.example.zoom.Zoom.fov()) / 2.0);
 
         int w = g.guiWidth(), h = g.guiHeight();
         int crossDistance = Settings.LIGHT_CROSS.number();

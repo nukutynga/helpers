@@ -36,7 +36,22 @@ public enum Settings {
     LIGHT_RADIUS("light", "Радиус, блоков", 1, "8", "12", "16"),
     LIGHT_MARKS("light", "Максимум меток", 1, "75", "150", "300"),
     LIGHT_CROSS("light", "Крестики ближе, блоков", 1, "4", "6", "10"),
-    LIGHT_YELLOW("light", "Жёлтые метки", 1, "нет", "да");
+    LIGHT_YELLOW("light", "Жёлтые метки", 1, "нет", "да"),
+
+    ZOOM("zoom", "Зум", 1, "выкл", "вкл"),
+    ZOOM_LEVEL("zoom", "Приближение, раз", 2, "2", "3", "4", "6"),
+    ZOOM_SMOOTH("zoom", "Плавность", 1, "нет", "да"),
+    ZOOM_SENS("zoom", "Чувствительность мыши, %", 1, "25", "40", "60", "100"),
+
+    WAYPOINTS("waypoints", "Метки", 1, "выкл", "вкл"),
+    WAYPOINTS_DISTANCE("waypoints", "Расстояние в подписи", 1, "нет", "да"),
+    WAYPOINTS_TP("waypoints", "Телепорт (одиночка)", 1, "нет", "да"),
+    WAYPOINTS_COST("waypoints", "Телепорт стоит опыта", 1, "нет", "да"),
+    WAYPOINTS_COOLDOWN("waypoints", "Перезарядка телепорта, сек", 2, "0", "30", "60", "180"),
+
+    INFO("info", "Инфо о блоке", 1, "выкл", "вкл"),
+    INFO_SNEAK("info", "Только при приседании", 0, "нет", "да"),
+    INFO_DETAILS("info", "Прочность и взрывы", 1, "нет", "да");
 
     public final String module;
     public final String title;

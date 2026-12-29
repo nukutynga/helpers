@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "helpers",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "authors": ["nukutynga"],
   "name": "Helpers",
   "description": "Chest finder, sorting, quick move, multi mining, ore scanner and light overlay in one mod.",
   "environment": "*",
@@ -14,7 +15,10 @@
       "com.example.quickmove.QuickMove",
       "com.example.multimine.client.MultiMineClient",
       "com.example.orescanner.client.OreScannerClient",
-      "com.example.lightview.LightView"
+      "com.example.lightview.LightView",
+      "com.example.zoom.Zoom",
+      "com.example.waypoints.Waypoints",
+      "com.example.blockinfo.BlockInfo"
     ]
   },
   "mixins": ["helpers.mixins.json"],

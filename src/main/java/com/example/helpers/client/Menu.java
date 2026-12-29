@@ -21,13 +21,17 @@ final class Menu extends Screen {
     protected void init() {
         int y = Math.max(4, height / 2 - 90);
         if (module == null) {
+            int i = 0;
             for (Settings s : Settings.values()) {
                 if (!s.name().equalsIgnoreCase(s.module)) continue;
-                toggle(s, width / 2 - 152, y, 200);
+                int x = i % 2 == 0 ? width / 2 - 202 : width / 2 + 2;
+                int row = y + (i / 2) * 24;
+                toggle(s, x, row, 136);
                 addRenderableWidget(Button.builder(Component.literal("Настроить"), b -> open(s.module))
-                        .bounds(width / 2 + 52, y, 100, 20).build());
-                y += 24;
+                        .bounds(x + 138, row, 62, 20).build());
+                i++;
             }
+            y += ((i + 1) / 2) * 24;
             addRenderableWidget(Button.builder(Component.literal("Готово"), b -> onClose())
                     .bounds(width / 2 - 100, y + 8, 200, 20).build());
             return;

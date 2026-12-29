@@ -99,7 +99,7 @@ public class MultiMineClient implements ClientModInitializer {
         Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
         Vec3 up = right.cross(forward);
         int w = g.guiWidth(), h = g.guiHeight();
-        double scale = h / 2.0 / Math.tan(Math.toRadians(client.options.fov().get()) / 2.0);
+        double scale = h / 2.0 / Math.tan(Math.toRadians(com.example.zoom.Zoom.fov()) / 2.0);
         int color = new int[]{0xFF33FF66, 0xFFFFDD33, 0xFF33CCFF, 0xFFFF4444, 0xFFFFFFFF}[CONFIG.get(Option.COLOR)];
 
         for (BlockPos pos : preview) {
