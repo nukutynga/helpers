@@ -45,13 +45,18 @@ public enum Settings {
 
     WAYPOINTS("waypoints", "Метки", 1, "выкл", "вкл"),
     WAYPOINTS_DISTANCE("waypoints", "Расстояние в подписи", 1, "нет", "да"),
+    WAYPOINTS_SIZE("waypoints", "Размер текста", 1, "большой", "средний", "маленький"),
+    WAYPOINTS_RANGE("waypoints", "Скрывать дальше, блоков", 1, "500", "1000", "2000", "5000"),
     WAYPOINTS_TP("waypoints", "Телепорт (одиночка)", 1, "нет", "да"),
     WAYPOINTS_COST("waypoints", "Телепорт стоит опыта", 1, "нет", "да"),
     WAYPOINTS_COOLDOWN("waypoints", "Перезарядка телепорта, сек", 2, "0", "30", "60", "180"),
 
     INFO("info", "Инфо о блоке", 1, "выкл", "вкл"),
     INFO_SNEAK("info", "Только при приседании", 0, "нет", "да"),
-    INFO_DETAILS("info", "Прочность и взрывы", 1, "нет", "да");
+    INFO_DETAILS("info", "Прочность и взрывы", 1, "нет", "да"),
+    INFO_ICON("info", "Иконка", 1, "нет", "да"),
+    INFO_MOD("info", "Название мода", 1, "нет", "да"),
+    INFO_MOBS("info", "Показывать мобов", 1, "нет", "да");
 
     public final String module;
     public final String title;

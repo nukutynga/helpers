@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "helpers",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "authors": ["nukutynga"],
   "name": "Helpers",
   "description": "Chest finder, sorting, quick move, multi mining, ore scanner and light overlay in one mod.",

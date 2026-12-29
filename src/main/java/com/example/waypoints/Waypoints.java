@@ -148,18 +148,26 @@ public class Waypoints implements ClientModInitializer {
         for (Waypoint mark : list) {
             if (!mark.visible() || !mark.dimension().equals(dimension)) continue;
             Vec3 d = new Vec3(mark.x() + 0.5, mark.y() + 1, mark.z() + 0.5).subtract(eye);
+            // too far: not drawn, but the mark itself is kept
+            if (d.length() > Settings.WAYPOINTS_RANGE.number()) continue;
             double depth = d.dot(forward);
             if (depth < 0.05) continue;
             int x = (int) (w / 2.0 + d.dot(right) / depth * scale);
             int y = (int) (h / 2.0 - d.dot(up) / depth * scale);
             if (x < 0 || y < 0 || x > w || y > h) continue;
 
+            float size = new float[]{1.0f, 0.75f, 0.55f}[Settings.WAYPOINTS_SIZE.index()];
             String label = mark.name() + (Settings.WAYPOINTS_DISTANCE.on() ? " " + (int) d.length() + " м" : "");
             int half = client.font.width(label) / 2;
             g.fill(x - 3, y - 3, x + 3, y + 3, 0xC0000000);
             g.fill(x - 2, y - 2, x + 2, y + 2, Waypoint.COLORS[mark.color()]);
-            g.fill(x - half - 2, y - 16, x + half + 2, y - 5, 0x90000000);
-            g.text(client.font, label, x - half, y - 14, Waypoint.COLORS[mark.color()]);
+            // the label is drawn around (0, 0) and scaled down above the dot
+            g.pose().pushMatrix();
+            g.pose().translate((float) x, (float) (y - 5));
+            g.pose().scale(size, size);
+            g.fill(-half - 2, -11, half + 2, 0, 0x90000000);
+            g.text(client.font, label, -half, -9, Waypoint.COLORS[mark.color()]);
+            g.pose().popMatrix();
         }
     }
 }
