@@ -45,8 +45,7 @@ public class Bridge implements ClientModInitializer {
         if (!client.level.getBlockState(support.relative(ahead)).canBeReplaced()) return false;
         Vec3 face = new Vec3(support.getX() + 0.5 + ahead.getStepX() * 0.5, support.getY() + 0.5,
                 support.getZ() + 0.5 + ahead.getStepZ() * 0.5);
-        var result = client.gameMode.useItemOn(player, hand, new BlockHitResult(face, ahead, support, false));
-        if (result.consumesAction()) player.swing(hand);
+        client.gameMode.useItemOn(player, hand, new BlockHitResult(face, ahead, support, false));
         return true;
     }
 }
