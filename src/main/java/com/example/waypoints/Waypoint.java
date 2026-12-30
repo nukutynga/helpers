@@ -4,6 +4,12 @@ record Waypoint(String name, int color, String dimension, int x, int y, int z, b
     static final int[] COLORS = {0xFFFF5555, 0xFF55FF55, 0xFF5599FF, 0xFFFFDD33, 0xFFDD66FF, 0xFFFFFFFF};
     static final String[] COLOR_NAMES = {"красный", "зелёный", "синий", "жёлтый", "фиолетовый", "белый"};
 
+    static final String DEATH = "☠ Смерть";
+
+    boolean isDeath() {
+        return name.equals(DEATH);
+    }
+
     String save() {
         return String.join("\t", name.replace('\t', ' '), "" + color, dimension, "" + x, "" + y, "" + z, "" + visible);
     }

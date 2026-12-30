@@ -32,6 +32,7 @@ public class Waypoints implements ClientModInitializer {
     static final List<Waypoint> list = new ArrayList<>();
     private static Path file;
     private static long nextTeleport;
+    private boolean wasDead;
 
     @Override
     public void onInitializeClient() {
@@ -40,6 +41,7 @@ public class Waypoints implements ClientModInitializer {
         KeyMapping key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.waypoints.menu", InputConstants.Type.KEYBOARD, InputConstants.KEY_N, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            trackDeath(client);
             while (key.consumeClick()) {
                 if (client.player != null && Settings.WAYPOINTS.on()) {
                     load(client);
@@ -53,6 +55,25 @@ public class Waypoints implements ClientModInitializer {
             file = null;
         });
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("waypoints", "marks"), this::draw);
+    }
+
+    /** Keeps one mark at the last place of death and removes it once the player gets back. */
+    private void trackDeath(Minecraft client) {
+        if (client.player == null || client.level == null) return;
+        boolean dead = client.player.isDeadOrDying();
+        if (Settings.WAYPOINTS.on() && Settings.WAYPOINTS_DEATH.on()) {
+            var pos = client.player.blockPosition();
+            if (dead && !wasDead) {
+                load(client);
+                list.removeIf(Waypoint::isDeath);
+                list.add(0, new Waypoint(Waypoint.DEATH, 0, dimension(), pos.getX(), pos.getY(), pos.getZ(), true));
+                save();
+            } else if (!dead && !wasDead && list.removeIf(m -> m.isDeath() && m.dimension().equals(dimension())
+                    && pos.distSqr(new net.minecraft.core.BlockPos(m.x(), m.y(), m.z())) <= 9)) {
+                save();
+            }
+        }
+        wasDead = dead;
     }
 
     /** One file per world or server. */
@@ -102,6 +123,10 @@ public class Waypoints implements ClientModInitializer {
             return;
         }
         boolean creative = client.player.isCreative();
+        if (mark.isDeath() && !creative && !Settings.WAYPOINTS_DEATH_TP.on()) {
+            say("Телепорт к месту смерти выключен в настройках");
+            return;
+        }
         long wait = (nextTeleport - System.currentTimeMillis()) / 1000;
         if (!creative && wait > 0) {
             say("Телепорт перезаряжается: " + wait + " с");
@@ -149,7 +174,7 @@ public class Waypoints implements ClientModInitializer {
             if (!mark.visible() || !mark.dimension().equals(dimension)) continue;
             Vec3 d = new Vec3(mark.x() + 0.5, mark.y() + 1, mark.z() + 0.5).subtract(eye);
             // too far: not drawn, but the mark itself is kept
-            if (d.length() > Settings.WAYPOINTS_RANGE.number()) continue;
+            if (!mark.isDeath() && d.length() > Settings.WAYPOINTS_RANGE.number()) continue;
             double depth = d.dot(forward);
             if (depth < 0.05) continue;
             int x = (int) (w / 2.0 + d.dot(right) / depth * scale);

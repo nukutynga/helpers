@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "helpers",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "authors": ["nukutynga"],
   "name": "Helpers",
   "description": "Chest finder, sorting, quick move, multi mining, ore scanner and light overlay in one mod.",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.example.multimine.MultiMine", "com.example.orescanner.OreScanner"],
+    "main": ["com.example.multimine.MultiMine", "com.example.orescanner.OreScanner", "com.example.harvest.SmartHarvest"],
     "client": [
       "com.example.helpers.client.HelpersClient",
       "com.example.chestfinder.ChestFinder",
@@ -18,7 +18,8 @@
       "com.example.lightview.LightView",
       "com.example.zoom.Zoom",
       "com.example.waypoints.Waypoints",
-      "com.example.blockinfo.BlockInfo"
+      "com.example.blockinfo.BlockInfo",
+      "com.example.bridge.Bridge"
     ]
   },
   "mixins": ["helpers.mixins.json"],

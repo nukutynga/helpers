@@ -47,6 +47,8 @@ public enum Settings {
     WAYPOINTS_DISTANCE("waypoints", "Расстояние в подписи", 1, "нет", "да"),
     WAYPOINTS_SIZE("waypoints", "Размер текста", 1, "большой", "средний", "маленький"),
     WAYPOINTS_RANGE("waypoints", "Скрывать дальше, блоков", 1, "500", "1000", "2000", "5000"),
+    WAYPOINTS_DEATH("waypoints", "Метка смерти", 1, "нет", "да"),
+    WAYPOINTS_DEATH_TP("waypoints", "Телепорт к месту смерти", 0, "нет", "да"),
     WAYPOINTS_TP("waypoints", "Телепорт (одиночка)", 1, "нет", "да"),
     WAYPOINTS_COST("waypoints", "Телепорт стоит опыта", 1, "нет", "да"),
     WAYPOINTS_COOLDOWN("waypoints", "Перезарядка телепорта, сек", 2, "0", "30", "60", "180"),
@@ -57,6 +59,13 @@ public enum Settings {
     INFO_BLAST("info", "Защита от взрыва", 1, "нет", "да"),
     INFO_SIZE("info", "Размер панели", 0, "большой", "средний", "маленький"),
     INFO_ITEMS("info", "Предметы на земле", 1, "нет", "да"),
+
+    HARVEST("harvest", "Умный урожай", 1, "выкл", "вкл"),
+    HARVEST_HUNGER("harvest", "Расход сытости", 1, "нет", "да"),
+    HARVEST_HOE("harvest", "Только с мотыгой в руке", 0, "нет", "да"),
+
+    BRIDGE("bridge", "Мостостроение", 1, "выкл", "вкл"),
+    BRIDGE_ANGLE("bridge", "Смотреть вниз минимум, градусов", 1, "15", "30", "45"),
     INFO_ICON("info", "Иконка", 1, "нет", "да"),
     INFO_MOD("info", "Название мода", 1, "нет", "да"),
     INFO_MOBS("info", "Показывать мобов", 1, "нет", "да");

@@ -42,12 +42,15 @@ final class WaypointScreen extends Screen {
             Waypoint mark = Waypoints.list.get(i);
             String title = (mark.visible() ? "" : "[скрыта] ") + mark.name()
                     + " (" + mark.x() + " " + mark.y() + " " + mark.z() + ")";
-            button(title, left, y, 250, b -> {
+            button(title, left, y, 226, b -> {
                 Waypoints.list.set(index, new Waypoint(mark.name(), mark.color(), mark.dimension(),
                         mark.x(), mark.y(), mark.z(), !mark.visible()));
                 Waypoints.save();
                 show(page);
             });
+            if (!mark.isDeath()) {
+                button("✎", left + 230, y, 20, b -> minecraft.gui.setScreen(new RenameScreen(index, page)));
+            }
             button("ТП", left + 254, y, 32, b -> {
                 onClose();
                 Waypoints.teleport(mark);
