@@ -1,7 +1,7 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version '1.20.2'
 }
-version = '1.1.0'
+version = '1.2.0'
 group = 'com.example'
 
 dependencies {
@@ -11,3 +11,7 @@ dependencies {
 }
 tasks.withType(JavaCompile).configureEach { options.release = 25 }
 java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+// files of the old built-in scanner may still be in the repository: leave them out
+sourceSets.main.java.exclude 'com/example/orescanner/**'
+tasks.processResources { exclude 'assets/orescanner/**', 'data/orescanner/**' }

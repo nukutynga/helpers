@@ -112,9 +112,7 @@ public class BlockInfo implements ClientModInitializer {
     }
 
     private static String modName(String namespace) {
-        // the scanners keep their old namespace but belong to Helpers
-        String mod = namespace.equals("orescanner") ? "helpers" : namespace;
-        return FabricLoader.getInstance().getModContainer(mod)
+        return FabricLoader.getInstance().getModContainer(namespace)
                 .map(container -> container.getMetadata().getName()).orElse(namespace);
     }
 

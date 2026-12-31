@@ -27,10 +27,6 @@ public enum Settings {
 
     MULTI("multi", "MultiMine", 1, "выкл", "вкл"),
 
-    SCANNER("scanner", "Сканер руд", 1, "выкл", "вкл"),
-    SCANNER_FUEL("scanner", "Расход топлива", 1, "нет", "да"),
-    SCANNER_COOLDOWN("scanner", "Перезарядка, %", 2, "0", "50", "100", "150"),
-    SCANNER_ALPHA("scanner", "Яркость контуров, %", 2, "40", "70", "100"),
 
     LIGHT("light", "Разметка света", 1, "выкл", "вкл"),
     LIGHT_RADIUS("light", "Радиус, блоков", 1, "8", "12", "16"),
